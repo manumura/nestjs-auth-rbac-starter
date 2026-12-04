@@ -8,8 +8,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.js"
+import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model OauthUser
@@ -188,7 +188,7 @@ export type OauthUserGroupByOutputType = {
   _max: OauthUserMaxAggregateOutputType | null
 }
 
-type GetOauthUserGroupByPayload<T extends OauthUserGroupByArgs> = Prisma.PrismaPromise<
+export type GetOauthUserGroupByPayload<T extends OauthUserGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<OauthUserGroupByOutputType, T['by']> &
       {

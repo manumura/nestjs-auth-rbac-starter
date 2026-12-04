@@ -1,7 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import {
   registerDecorator,
-  ValidationArguments,
   ValidationOptions,
   ValidatorConstraint,
   ValidatorConstraintInterface,
@@ -15,7 +14,7 @@ export class IsUserEmailAlreadyExistConstraint implements ValidatorConstraintInt
 
   constructor(private readonly userRepository: UserRepository) {}
 
-  async validate(userEmail: string, args: ValidationArguments): Promise<boolean> {
+  async validate(userEmail: string): Promise<boolean> {
     this.logger.debug(`Checking email not existing: ${userEmail}`);
     const isUserEmailAlreadyExists = await this.userRepository.isUserEmailAlreadyExists(userEmail);
     this.logger.debug(`User found with email ${userEmail}: ${isUserEmailAlreadyExists}`);
@@ -24,7 +23,7 @@ export class IsUserEmailAlreadyExistConstraint implements ValidatorConstraintInt
 }
 
 export function IsUserEmailAlreadyExist(validationOptions?: ValidationOptions) {
-  return function (object: Record<string, any>, propertyName: string) {
+  return function (object: object, propertyName: string) {
     registerDecorator({
       target: object.constructor,
       propertyName: propertyName,

@@ -14,8 +14,6 @@ import { validateEnv } from './config/env.validation.js';
 import { loggerOptions } from './config/logger.config.js';
 import { HttpExceptionFilter } from './shared/filter/http-exception-filter.js';
 import { UserModule } from './user/user.module.js';
-import cluster from 'node:cluster';
-import process from 'node:process';
 
 // TODO session in redis https://blog.logrocket.com/add-redis-cache-nestjs-app/
 async function bootstrap() {
@@ -92,25 +90,4 @@ async function bootstrap() {
   logger.verbose(`Application running on URL ${url}, NODE_ENV: ${appConfig.NODE_ENV}`);
 }
 
-// Run in cluster mode
-function clusterize(callback: () => void): void {
-  const logger = new Logger('clusterize');
-  const numCPUs = parseInt(process.argv[2] || '1');
-
-  if (!cluster.isPrimary) {
-    return callback();
-  }
-
-  logger.verbose(`MASTER SERVER (${process.pid}) IS RUNNING `);
-
-  for (let i = 0; i < numCPUs; i++) {
-    cluster.fork();
-  }
-
-  cluster.on('exit', (worker, code, signal) => {
-    console.log(`worker ${worker.process.pid} died`);
-  });
-}
-
-// clusterize(bootstrap);
 bootstrap();

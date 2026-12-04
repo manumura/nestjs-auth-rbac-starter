@@ -12,7 +12,6 @@ import { UserRepository } from './user.repository.js';
 describe('UserRepository', () => {
   let prisma: DeepMockProxy<PrismaClient>;
   let userRepository;
-  let roleRepository;
 
   const now = new Date();
 

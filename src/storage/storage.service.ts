@@ -44,7 +44,7 @@ export class StorageService {
     return response;
   }
 
-  async delete(publicId: string): Promise<any> {
+  async delete(publicId: string): Promise<unknown> {
     this.logger.verbose(`Trying to delete file by public ID: ${publicId}`);
     const res = await cloudinary.v2.uploader.destroy(publicId, (error, result) => {
       if (error) {

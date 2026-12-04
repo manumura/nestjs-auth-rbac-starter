@@ -96,10 +96,7 @@ const transportOptions = {
 
 describe('UserService', () => {
   let userService: UserService;
-  let emailService: EmailService;
-  let storageService: StorageService;
   let userRepository;
-  let roleRepository;
   let userMapper;
 
   beforeEach(async () => {
@@ -134,10 +131,7 @@ describe('UserService', () => {
     }).compile();
 
     userService = module.get<UserService>(UserService);
-    emailService = module.get<EmailService>(EmailService);
-    storageService = module.get<StorageService>(StorageService);
     userRepository = module.get<UserRepository>(UserRepository);
-    roleRepository = module.get<RoleRepository>(RoleRepository);
     userMapper = module.get<UserMapper>(UserMapper);
   });
 

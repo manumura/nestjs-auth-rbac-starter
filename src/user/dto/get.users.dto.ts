@@ -1,4 +1,4 @@
-import { IsEnum, IsNumberString, IsOptional, IsBooleanString } from 'class-validator';
+import { IsEnum, IsNumberString, IsOptional } from 'class-validator';
 
 import { Role } from '../model/role.model.js';
 import { ApiProperty } from '@nestjs/swagger';

@@ -93,12 +93,12 @@ export class UserBulkService {
     createUserDtosToUpdate: CreateBulkUserDto[],
     rolesMap: Map<string, Role>,
     userEmailToIdMap: Map<string, number>,
-  ): Promise<UserWithRoleCredentialsAndOauthProviders[]> {
+  ) {
     this.logger.debug(`Users to update: ${JSON.stringify(createUserDtosToUpdate)}`);
     if (createUserDtosToUpdate.length <= 0) {
       return [];
     }
-    const updateUsersPromises: any[] = [];
+    const updateUsersPromises: Array<() => Promise<UserWithRoleCredentialsAndOauthProviders>> = [];
 
     for (const createUserDto of createUserDtosToUpdate) {
       const { name, role } = createUserDto;
@@ -125,16 +125,13 @@ export class UserBulkService {
     return usersUpdated;
   }
 
-  private async batchInsert(
-    createUserDtosToInsert: CreateBulkUserDto[],
-    rolesMap: Map<string, Role>,
-  ): Promise<UserWithRoleCredentialsAndOauthProviders[]> {
+  private async batchInsert(createUserDtosToInsert: CreateBulkUserDto[], rolesMap: Map<string, Role>) {
     this.logger.debug(`Users to insert: ${JSON.stringify(createUserDtosToInsert)}`);
     if (createUserDtosToInsert.length <= 0) {
       return [];
     }
 
-    const createUsersPromises: any[] = [];
+    const createUsersPromises: Array<() => Promise<UserWithRoleCredentialsAndOauthProviders>> = [];
 
     for (const createUserDto of createUserDtosToInsert) {
       const { email, name, role } = createUserDto;

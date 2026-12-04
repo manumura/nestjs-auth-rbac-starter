@@ -1,7 +1,11 @@
 import { Logger } from '@nestjs/common';
-import { IncomingHttpHeaders } from 'http';
+import type { FastifyRequest } from 'fastify';
 
-const extractToken = (cookies: any, headers: IncomingHttpHeaders, cookieName: string): string | undefined => {
+const extractToken = (
+  cookies: FastifyRequest['cookies'] | undefined,
+  headers: FastifyRequest['headers'],
+  cookieName: string,
+): string | undefined => {
   const logger = new Logger('extractToken');
   let token: string | undefined = undefined;
 

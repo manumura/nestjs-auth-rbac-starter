@@ -1,7 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import {
   registerDecorator,
-  ValidationArguments,
   ValidationOptions,
   ValidatorConstraint,
   ValidatorConstraintInterface,
@@ -12,7 +11,7 @@ import {
 export class IsPasswordValidConstraint implements ValidatorConstraintInterface {
   private readonly logger = new Logger('IsPasswordValidConstraint');
 
-  validate(password: string, args: ValidationArguments): boolean {
+  validate(password: string): boolean {
     this.logger.debug('Password validation started');
     const rules = [
       { regex: /^.{8,71}$/, message: 'min 8 letters and max 71 letters' }, // min 8 letters, max 71 letters (bcrypt limitation)
@@ -37,7 +36,7 @@ export class IsPasswordValidConstraint implements ValidatorConstraintInterface {
 }
 
 export function IsPasswordValid(validationOptions?: ValidationOptions) {
-  return function (object: Record<string, any>, propertyName: string) {
+  return function (object: object, propertyName: string) {
     registerDecorator({
       target: object.constructor,
       propertyName: propertyName,
